@@ -1,7 +1,14 @@
-# Runs the same JAR the Heroku Procfile runs.
+# Builds from source. (Heroku still runs the committed JAR through the Procfile.)
+FROM eclipse-temurin:17-jdk AS build
+WORKDIR /src
+COPY gradlew settings.gradle build.gradle ./
+COPY gradle ./gradle
+COPY src ./src
+RUN ./gradlew bootJar --no-daemon
+
 FROM eclipse-temurin:17-jre
 WORKDIR /app
-COPY FhirConverterApp.jar ./
+COPY --from=build /src/build/libs/FhirConverterApp.jar ./
 COPY --chmod=755 docker-entrypoint.sh ./
 RUN useradd --system app
 USER app

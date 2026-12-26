@@ -1,3 +1,8 @@
 *
-!FhirConverterApp.jar
 !docker-entrypoint.sh
+!gradlew
+!settings.gradle
+!build.gradle
+!gradle
+!src
+**/.DS_Store

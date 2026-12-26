@@ -67,6 +67,7 @@ dependencies {
 
 tasks.named('test') {
 	useJUnitPlatform()
+	systemProperty 'jdk.httpclient.allowRestrictedHeaders', 'origin,access-control-request-method'
 }
 
 shadowJar {
