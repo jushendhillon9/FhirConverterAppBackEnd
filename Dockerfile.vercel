@@ -1,0 +1,10 @@
+# Runs the same JAR the Heroku Procfile runs.
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY FhirConverterApp.jar ./
+COPY --chmod=755 docker-entrypoint.sh ./
+RUN useradd --system app
+USER app
+ENV PORT=80
+EXPOSE 80
+ENTRYPOINT ["./docker-entrypoint.sh"]
