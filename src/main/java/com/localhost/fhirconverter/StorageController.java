@@ -94,6 +94,10 @@ public class StorageController {
         Blob blob = storage.get(nameOfBucket, nameOfObject);
         System.out.println(blob);
 
+        if (blob != null && blob.getSize() > 4_000_000L) {
+            return ResponseEntity.status(HttpStatus.PAYLOAD_TOO_LARGE).body(null);
+        }
+
         if (blob != null) {
             byte[] content = blob.getContent();
 

@@ -31,7 +31,6 @@ public class FhirResourceSearch {
     private static final NetHttpTransport HTTP_TRANSPORT = new NetHttpTransport();
 
     private static GoogleCredentials credentials;
-    private static String baseUri;
 
     static {
         try {
@@ -60,6 +59,7 @@ public class FhirResourceSearch {
 
         HttpClient httpClient = HttpClients.custom().build();
 
+        String baseUri = null;
         if (requestedResource.equals("Conditions")) {
             baseUri = API_ENDPOINT + "/v1/projects/" + projectId + "/locations/" + region + "/datasets/" + datasetName + "/fhirStores/" + fhirStoreName + "/fhir/Condition?subject=Patient/" + patientId;
         }

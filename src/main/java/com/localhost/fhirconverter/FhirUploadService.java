@@ -157,6 +157,11 @@ public class FhirUploadService {
       throw new IllegalArgumentException("Invalid JSON format: neither array nor object.");
     }
 
+    if (entries.size() > 100) {
+      throw new org.springframework.web.server.ResponseStatusException(
+          org.springframework.http.HttpStatus.PAYLOAD_TOO_LARGE, "At most 100 resources per upload");
+    }
+
     bundle.add("entry", entries);
     //add the json array full of entries to the bundle and name it "entry"
 
